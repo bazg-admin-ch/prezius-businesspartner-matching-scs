@@ -1,0 +1,10 @@
+<qd-dialog data-test-id="e2e-submit-popup">
+  <qd-text-section>
+    <qd-text-section-paragraph>{{ text }}</qd-text-section-paragraph>
+    <qd-text-section-paragraph>{{ "i18n.matchmaking.steps.summary-confirmation.dialog.security-question" | translate }}</qd-text-section-paragraph>
+  </qd-text-section>
+  <qd-dialog-action>
+    <button qdButton qdButtonGhost color="secondary" (click)="cancel()">{{ "i18n.matchmaking.steps.summary-confirmation.dialog.security-question.no" | translate }}</button>
+    <button qdButton (click)="confirm()">{{ "i18n.matchmaking.steps.summary-confirmation.dialog.security-question.yes" | translate }}</button>
+  </qd-dialog-action>
+</qd-dialog>

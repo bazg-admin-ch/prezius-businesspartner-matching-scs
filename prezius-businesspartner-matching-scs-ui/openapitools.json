@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.14.0",
+    "generators": {
+      "prezius-businesspartner-matching-scs-ui-api": {
+        "generatorName": "typescript-angular",
+        "inputSpec": "../prezius-businesspartner-matching-scs-ui-api/src/main/resources/prezius-businesspartner-matching-scs-ui-api.yaml",
+        "output": "src/app/modules/openapi",
+        "generateAliasAsModel": true,
+        "additionalProperties": {
+          "fileNaming": "kebab-case",
+          "withInterfaces": true,
+          "ngVersion": "20.3.27"
+        }
+      }
+    }
+  }
+}

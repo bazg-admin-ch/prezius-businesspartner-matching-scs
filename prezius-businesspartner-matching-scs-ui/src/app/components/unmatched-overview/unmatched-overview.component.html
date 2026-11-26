@@ -1,0 +1,16 @@
+<qd-page [config]="pageConfig" data-test-id="e2e-business-partner-matching-stepper-home">
+  <qd-page-stepper>
+    <qd-page-step [config]="legacyBusinessOwnersStepConfig">
+      <app-legacy-business-owners/>
+    </qd-page-step>
+    <qd-page-step [config]="datahubStepConfig">
+      <app-datahub-business-owners/>
+    </qd-page-step>
+    <qd-page-step [config]="summaryStepConfig">
+      @if (warningConfig) {
+        <qd-page-info-banner [config]="warningConfig" />
+      }
+      <app-summary-confirmation (selectionEmitter)="receiveSelectionInfo($event)"/>
+    </qd-page-step>
+  </qd-page-stepper>
+</qd-page>

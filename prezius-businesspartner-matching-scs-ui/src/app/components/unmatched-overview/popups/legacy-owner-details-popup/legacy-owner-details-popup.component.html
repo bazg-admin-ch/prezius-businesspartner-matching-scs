@@ -1,0 +1,15 @@
+<qd-dialog data-test-id="e2e-legacy-owner-popup">
+  <qd-section [config]="selectedLegacyOwnersSectionConfig">
+    @if (selectedLegacyOwnerData) {
+      <qd-contact-card [contactData]="selectedLegacyOwnerData" [hasPlaceholders]="false" />
+    }
+  </qd-section>
+  <qd-section [config]="marksAndLicencesSectionConfig">
+    @if (data) {
+      <qd-table [config]="marksAndLicencesTableConfig" [data]="data" />
+    }
+  </qd-section>
+  <qd-dialog-action>
+    <button qdButton (click)="close()">{{ "i18n.matchmaking.steps.business-owner.details.popup.close" | translate }}</button>
+  </qd-dialog-action>
+</qd-dialog>

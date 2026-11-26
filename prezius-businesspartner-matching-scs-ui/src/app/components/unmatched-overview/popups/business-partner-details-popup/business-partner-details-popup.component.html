@@ -1,0 +1,10 @@
+<qd-dialog data-test-id="e2e-business-partner-popup">
+  <qd-section [config]="selectedBusinessPartnerSectionConfig">
+    @if (selectedBusinessPartner) {
+      <qd-contact-card [contactData]="selectedBusinessPartner" [hasPlaceholders]="false" />
+    }
+  </qd-section>
+  <qd-dialog-action>
+    <button qdButton (click)="close()">{{ "i18n.matchmaking.steps.business-partner.details.popup.close" | translate }}</button>
+  </qd-dialog-action>
+</qd-dialog>

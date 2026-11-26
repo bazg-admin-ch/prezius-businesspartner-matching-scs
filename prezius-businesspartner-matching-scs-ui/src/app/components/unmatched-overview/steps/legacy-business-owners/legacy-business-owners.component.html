@@ -1,0 +1,3 @@
+<qd-section [config]="sectionConfig" data-test-id="e2e-select-legacy-owners-step">
+  <qd-table [config]="tableConfig" [qdConnectToFilter]="(filterData$ | async)!" (selectedRowsOutput)="updateSelectedLegacyOwnersState($event)" />
+</qd-section>

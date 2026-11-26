@@ -1,0 +1,373 @@
+openapi: 3.0.1
+info:
+  version: 1.0.0
+  title: Prezius Businesspartner Matching Service
+  description: REST API for Prezius Businesspartner Matching Service
+  contact:
+    name: jEAP
+    url: https://confluence.example.com/display/BLUE/
+    email: jEAP-Community@bit.admin.ch
+externalDocs:
+  description: Blueprint Microservices in Confluence
+  url: https://confluence.example.com/display/JEAP/Blueprint+Microservices
+servers:
+  - url: http://localhost:8421/prezius-matchmaking
+    description: Generated server url
+tags:
+  - name: GetBusinessPartners UI API
+    description: The UI API for retrieving all business partners
+
+paths:
+  /ui-api/businesspartners:
+    get:
+      summary: Retrieve business partners
+      description: |
+        Returns a paginated list of business partners,
+        optionally filtered by different filter criteria.
+      tags:
+        - GetBusinessPartners UI API
+      parameters:
+        - name: filter
+          in: query
+          description: QdFilter
+          required: false
+          schema:
+            type: string
+        - name: pageIndex
+          in: query
+          description: Zero-based page index.
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: pageSize
+          in: query
+          description: Number of records per page (max 100).
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        '200':
+          description: Paginated list of business partners
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetBusinessPartnersPageResponseDto'
+  /ui-api/matches:
+    post:
+      summary: Publish businessPartnerMatchedEvent
+      tags:
+        - POST BusinessPartnerMatches UI API
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - legacyOwnerIds
+                - businessPartnerId
+              properties:
+                legacyOwnerIds:
+                  type: array
+                  items:
+                    type: string
+                businessPartnerId:
+                  type: string
+      responses:
+        '200':
+          description: Successfully published businessPartnerMatchedEvent
+  /ui-api/legacy-owners/unmatched:
+    get:
+      summary: Retrieve unmatched legacy owners
+      description: |
+        Returns a paginated list of legacy owners who have not yet been matched,
+        optionally filtered by name and street address.
+      tags:
+        - GetUnmatchedLegacyOwners UI API
+      parameters:
+        - name: filter
+          in: query
+          description: QdFilter
+          required: false
+          schema:
+            type: string
+        - name: pageIndex
+          in: query
+          description: Zero-based page index.
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: pageSize
+          in: query
+          description: Number of records per page (max 100).
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        '200':
+          description: Paginated list of unmatched legacy owners
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUnmatchedLegacyOwnersResponseDto'
+  /ui-api/service-urls:
+    get:
+      summary: Get URLs of related services
+      tags:
+        - ServiceUrls UI API
+      responses:
+        '200':
+          description: Object containing all the urls of related services
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUrlsResponseDto'
+
+components:
+  schemas:
+    GetBusinessPartnersPageResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessPartnerItemDto'
+        pageNumber:
+          type: integer
+          description: Current page number (zero-based)
+          example: 0
+        pageSize:
+          type: integer
+          description: Number of items per page
+          example: 10
+        totalElements:
+          type: integer
+          description: Total number of elements
+          example: 100
+        totalPages:
+          type: integer
+          description: Total number of pages
+          example: 10
+      required:
+        - content
+        - pageNumber
+        - pageSize
+        - totalElements
+        - totalPages
+    BusinessPartnerItemDto:
+      type: object
+      description: A business partner record
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the business partner
+        name:
+          type: string
+          example: My Jewellery
+        addressStreet:
+          type: string
+          description: Street address + house number
+          example: Luisenstrasse 14
+        city:
+          type: string
+          example: Bern
+        country:
+          type: string
+          example: Switzerland
+        zipCode:
+          type: string
+          description: The postal code of the legacy owner's address.
+          example: "3000"
+        phoneNumber:
+          type: string
+          description: The phone number of the legacy owner.
+          example: "+41 31 123 45 67"
+        email:
+          type: string
+          format: email
+          description: The email address of the legacy owner.
+
+          example: "info@myjewellery.ch"
+      required:
+        - id
+        - name
+        - addressStreet
+        - city
+        - country
+        - zipCode
+        - phoneNumber
+        - email
+    LegacyOwnerDto:
+      type: object
+      description: A legacy owner record
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier of the legacy owner
+        name:
+          type: string
+          example: My Jewellery
+        addressStreet1:
+          type: string
+          description: First street address + house number
+          example: Luisenstrasse 14
+        addressStreet2:
+          type: string
+          description: Second street address + house number
+          example: Luisenstrasse 14
+        addressStreet3:
+          type: string
+          description: Third street address + house number
+          example: Luisenstrasse 14
+        city:
+          type: string
+          example: Bern
+        country:
+          type: string
+          example: Switzerland
+        zipCode:
+          type: string
+          description: The postal code of the legacy owner's address.
+          example: "3000"
+        phoneNumber1:
+          type: string
+          description: The first phone number of the legacy owner.
+          example: "+41 31 123 45 67"
+        phoneNumber2:
+          type: string
+          description: The second phone number of the legacy owner.
+          example: "+41 31 123 45 67"
+        phoneNumberInternational:
+          type: string
+          description: The international phone number of the legacy owner.
+          example: "+1 31 123 45 67"
+        email:
+          type: string
+          format: email
+          description: The email address of the legacy owner.
+          example: "info@myjewellery.ch"
+        registrations:
+          type: array
+          description: List of registrations owned by this legacy owner
+          items:
+            $ref: '#/components/schemas/RegistrationDto'
+      required:
+        - id
+        - name
+        - addressStreet
+        - city
+        - country
+        - zipCode
+        - phoneNumber
+        - email
+        - registrations
+    RegistrationDto:
+      type: object
+      description: Registration owned by a LegacyOwner
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier of the registration
+        shabSequenceNumber:
+          type: number
+          example: 467
+        businessId:
+          type: string
+          example: PMAM-000467
+        type:
+          type: string
+          description: Registration type
+          enum:
+            - LICENCE
+            - MARK
+            - AGREEMENT
+        subType:
+          type: string
+          description: Registration subtype
+          enum:
+            - MELTERS_LICENCE
+            - INDIVIDUAL_MELTERS_LICENCE
+            - ASSAYER_LICENCE
+            - PURCHASE_LICENCE
+            - PURCHASE_REGISTRATION
+            - ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING
+            - RESPONSIBILITY_MARK
+            - MELTERS_MARK
+            - INDIVIDUAL_MELTERS_MARK
+            - ASSAYERS_MARK
+            - COLLECTIVE_RESPONSIBILITY_MARK
+        registeredOn:
+          type: string
+          format: date
+          description: The date the registration was recorded.
+        status:
+          type: string
+          description: The status of the registration.
+          enum:
+            - ACTIVE
+            - INACTIVE
+      required:
+        - id
+        - shabSequenceNumber
+        - businessId
+        - type
+        - subType
+        - registeredOn
+        - status
+
+    GetUnmatchedLegacyOwnersResponseDto:
+      type: object
+      description: Paginated response wrapper
+      properties:
+        totalCount:
+          type: integer
+          description: Total number of unmatched legacy owners matching filters
+        pageIndex:
+          type: integer
+          description: Current page index
+        pageSize:
+          type: integer
+          description: Number of items in this page
+        items:
+          type: array
+          description: List of legacy owner records
+          items:
+            $ref: '#/components/schemas/LegacyOwnerDto'
+      required:
+        - totalCount
+        - pageIndex
+        - pageSize
+        - items
+
+    ServiceUrlsResponseDto:
+      type: object
+      description: key-value of the urls of the related services
+      properties:
+        preziusRegisterServiceBaseUrl:
+          type: string
+        preziusBillingServiceBaseUrl:
+          type: string
+        preziusReportingServiceBaseUrl:
+          type: string
+        preziusApplicationServiceBaseUrl:
+          type: string
+        preziusOrderServiceBaseUrl:
+          type: string
+        preziusAnalysisServiceBaseUrl:
+          type: string
+        preziusAuditServiceBaseUrl:
+          type: string
+      required:
+        - registerBaseUrl

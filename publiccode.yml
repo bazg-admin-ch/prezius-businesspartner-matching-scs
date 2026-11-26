@@ -1,0 +1,41 @@
+publiccodeYmlVersion: 0.4.0
+name: prezius-businesspartner-matching-scs
+url: https://github.com/bazg-admin-ch/prezius-businesspartner-matching-scs
+softwareVersion: "0.3.0"
+platforms:
+  - web
+categories:
+  - business-process-management
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Matching legacy registration owners to current business partners in the Prezius system.
+    longDescription: >-
+      Prezius Business Partner Matching helps reconcile legacy registration ownership
+      with current business-partner records in the Swiss Federal Office for Customs and
+      Border Security's precious-metal control system. Its web interface lists unmatched
+      legacy owners and provides a searchable, paginated list of current business partners.
+      Confirmed matches are published as events so connected services can update their
+      ownership references. The service supports migration and reconciliation work.
+    features:
+      - List unmatched legacy registration owners
+      - Search and filter current business-partner records
+      - Publish confirmed business-partner matches as events
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+  repoOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+maintenance:
+  type: internal
+  contacts:
+    - name: ALVA
+      email: alva@bazg.admin.ch
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - de
+    - fr
+    - it
+    - en
+releaseDate: "2026-11-24"

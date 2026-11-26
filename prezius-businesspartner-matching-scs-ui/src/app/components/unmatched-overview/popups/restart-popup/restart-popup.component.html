@@ -1,0 +1,9 @@
+<qd-dialog data-test-id="e2e-restart-popup">
+  <qd-text-section>
+    <qd-text-section-paragraph>{{ "i18n.matchmaking.steps.summary-confirmation.dialog.restart-question" | translate }}</qd-text-section-paragraph>
+  </qd-text-section>
+  <qd-dialog-action>
+    <button qdButton qdButtonGhost color="secondary" (click)="triggerRestart(false)">{{ "i18n.matchmaking.steps.summary-confirmation.dialog.restart-question.no" | translate }}</button>
+    <button qdButton (click)="triggerRestart(true)">{{ "i18n.matchmaking.steps.summary-confirmation.dialog.restart-question.yes" | translate }}</button>
+  </qd-dialog-action>
+</qd-dialog>

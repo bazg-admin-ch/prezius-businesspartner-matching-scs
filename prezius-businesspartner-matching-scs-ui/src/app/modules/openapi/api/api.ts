@@ -1,0 +1,13 @@
+export * from './get-business-partners-uiapi.service';
+import { GetBusinessPartnersUIAPIService } from './get-business-partners-uiapi.service';
+export * from './get-business-partners-uiapi.serviceInterface';
+export * from './get-unmatched-legacy-owners-uiapi.service';
+import { GetUnmatchedLegacyOwnersUIAPIService } from './get-unmatched-legacy-owners-uiapi.service';
+export * from './get-unmatched-legacy-owners-uiapi.serviceInterface';
+export * from './post-business-partner-matches-uiapi.service';
+import { POSTBusinessPartnerMatchesUIAPIService } from './post-business-partner-matches-uiapi.service';
+export * from './post-business-partner-matches-uiapi.serviceInterface';
+export * from './service-urls-uiapi.service';
+import { ServiceUrlsUIAPIService } from './service-urls-uiapi.service';
+export * from './service-urls-uiapi.serviceInterface';
+export const APIS = [GetBusinessPartnersUIAPIService, GetUnmatchedLegacyOwnersUIAPIService, POSTBusinessPartnerMatchesUIAPIService, ServiceUrlsUIAPIService];

@@ -1,0 +1,8 @@
+<qd-section [config]="selectedLegacyOwnersSectionConfig" data-test-id="e2e-summary-and-confirmation-step-selected-legacy-owners">
+  <qd-table [config]="tableConfig" />
+</qd-section>
+<qd-section [config]="selectedBusinessPartnerSectionConfig" data-test-id="e2e-summary-and-confirmation-step-selected-business-partner">
+  @if (selectedBusinessPartner) {
+    <qd-contact-card [contactData]="selectedBusinessPartner" [hasPlaceholders]="false" />
+  }
+</qd-section>

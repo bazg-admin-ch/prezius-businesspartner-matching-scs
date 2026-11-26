@@ -1,0 +1,2 @@
+cd prezius-businesspartner-matching-scs-ui
+npx lint-staged
