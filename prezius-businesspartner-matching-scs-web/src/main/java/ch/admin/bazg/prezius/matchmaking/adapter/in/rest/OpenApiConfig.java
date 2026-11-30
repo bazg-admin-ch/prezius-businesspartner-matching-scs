@@ -1,7 +1,6 @@
 package ch.admin.bazg.prezius.matchmaking.adapter.in.rest;
 
 import ch.admin.bazg.prezius.matchmaking.PreziusMatchmakingApplication;
-import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
@@ -16,11 +15,9 @@ import org.springframework.context.annotation.Configuration;
                 description = "REST API for BusinessPartner Matching Service",
                 contact = @Contact(
                         email = "marscha@bazg.admin.ch",
-                        name = "Marscha",
-                        url = "https://confluence.example.com/x/h66LE"
+                        name = "Marscha"
                 )
         ),
-        externalDocs = @ExternalDocumentation(url = "https://confluence.example.com/x/JuP6Dw"),
         security = {@SecurityRequirement(name = "OIDC")}
 )
 @Configuration
