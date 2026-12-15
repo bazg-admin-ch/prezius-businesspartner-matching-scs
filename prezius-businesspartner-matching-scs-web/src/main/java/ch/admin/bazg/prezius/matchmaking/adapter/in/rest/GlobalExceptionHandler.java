@@ -93,7 +93,7 @@ class GlobalExceptionHandler extends FrontendRouteRedirectExceptionHandler {
     @ExceptionHandler(value = {Exception.class})
     public ResponseEntity<Object> handleException(final Exception exception) {
         log.error(REST_CALL_EXCEPTION_MESSAGE + exception.getMessage(), exception);
-        return ResponseEntity.internalServerError().body(exception.getMessage());
+        return ResponseEntity.internalServerError().body("Internal server error");
     }
 
 }
